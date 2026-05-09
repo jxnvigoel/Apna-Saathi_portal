@@ -4,30 +4,33 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Apna Saathi — Smart Government Hospital Platform</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
 :root {
-  --teal:#016B77; --teal-dark:#014D57; --teal-light:#E8F8F5;
-  --mint:#00A896; --accent:#F4A261; --red:#E63946;
-  --green:#2DC653; --amber:#FFBE0B;
-  --white:#FFFFFF; --off:#F7FAFA; --gray:#64748B;
-  --dark:#0D1B2A; --border:#D1E8EB;
-  --shadow:0 4px 24px rgba(1,107,119,.10);
-  --r:14px;
+  --teal:#016B77; --teal-dark:#014D57; --teal-light:#E6F4F6;
+  --mint:#00A896; --accent:#F4A261; --red:#C0392B;
+  --green:#1A7A4A; --amber:#B7650A;
+  --white:#FFFFFF; --off:#F5F8F9; --gray:#64748B;
+  --dark:#0D1B2A; --border:#D6E4E7;
+  --shadow:0 2px 12px rgba(1,107,119,.09);
+  --r:10px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Sora',sans-serif;background:var(--off);color:var(--dark);min-height:100vh}
+body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--dark);min-height:100vh}
 body.hi{font-family:'Noto Sans Devanagari',sans-serif}
+h1,h2,h3,.serif{font-family:'DM Serif Display',serif}
 
 /* ── NAV ── */
 nav{background:var(--teal);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:999;box-shadow:0 2px 16px rgba(0,0,0,.18)}
-.nav-logo{display:flex;align-items:center;gap:10px;color:#fff;font-size:1.3rem;font-weight:800;letter-spacing:-.5px}
-.nav-logo span{font-size:1.6rem}
+.nav-logo{display:flex;align-items:center;gap:10px;color:#fff;font-size:1.2rem;font-weight:700;letter-spacing:-.3px;font-family:'DM Serif Display',serif}
+.nav-logo-icon{width:34px;height:34px;background:rgba(255,255,255,.18);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .nav-right{display:flex;align-items:center;gap:12px}
-.lang-btn{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.35);color:#fff;padding:6px 16px;border-radius:40px;cursor:pointer;font-size:.82rem;font-weight:600;transition:.2s}
-.lang-btn:hover{background:rgba(255,255,255,.28)}
-.sos-btn{background:var(--red);color:#fff;border:none;padding:8px 18px;border-radius:40px;font-weight:700;cursor:pointer;font-size:.85rem;display:flex;align-items:center;gap:6px;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(230,57,70,.5)}50%{box-shadow:0 0 0 8px rgba(230,57,70,0)}}
+.lang-btn{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.28);color:#fff;padding:6px 16px;border-radius:40px;cursor:pointer;font-size:.82rem;font-weight:500;transition:.2s;font-family:'DM Sans',sans-serif}
+.lang-btn:hover{background:rgba(255,255,255,.24)}
+.sos-btn{background:var(--red);color:#fff;border:none;padding:7px 16px;border-radius:6px;font-weight:700;cursor:pointer;font-size:.82rem;display:flex;align-items:center;gap:7px;position:relative}
+.sos-pulse-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulseDot 1.4s infinite}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.3)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.5)}50%{box-shadow:0 0 0 8px rgba(192,57,43,0)}}
 
 /* ── TABS ── */
 .portal-tabs{display:flex;background:#fff;border-bottom:2px solid var(--border);overflow-x:auto;position:sticky;top:64px;z-index:98}
@@ -43,23 +46,23 @@ nav{background:var(--teal);padding:0 24px;height:64px;display:flex;align-items:c
 /* ── HERO ── */
 .hero{background:linear-gradient(135deg,var(--teal-dark) 0%,var(--teal) 50%,var(--mint) 100%);padding:60px 24px;text-align:center;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
-.hero h1{font-size:clamp(1.8rem,5vw,3.2rem);color:#fff;font-weight:800;line-height:1.15;margin-bottom:12px}
-.hero p{color:rgba(255,255,255,.82);font-size:1.05rem;margin-bottom:32px;max-width:560px;margin-left:auto;margin-right:auto}
-.stats-ticker{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}
-.stat-chip{background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:40px;padding:8px 20px;color:#fff;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:6px}
-.stat-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 1.5s infinite}
+.hero h1{font-size:clamp(1.8rem,5vw,3rem);color:#fff;font-weight:400;font-style:italic;font-family:'DM Serif Display',serif;line-height:1.15;margin-bottom:12px}
+.hero p{color:rgba(255,255,255,.82);font-size:1rem;margin-bottom:32px;max-width:560px;margin-left:auto;margin-right:auto}
+.stats-ticker{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.stat-chip{background:rgba(255,255,255,.13);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:7px 16px;color:#fff;font-size:.8rem;font-weight:500;display:flex;align-items:center;gap:7px}
+.stat-chip .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:blink 1.5s infinite;flex-shrink:0}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-.portal-cards{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;max-width:900px;margin:0 auto}
-.portal-card{background:rgba(255,255,255,.12);backdrop-filter:blur(12px);border:1.5px solid rgba(255,255,255,.25);border-radius:var(--r);padding:28px 24px;cursor:pointer;transition:.25s;min-width:220px;text-align:center;color:#fff}
-.portal-card:hover{background:rgba(255,255,255,.22);transform:translateY(-4px)}
-.portal-card .icon{font-size:2.4rem;margin-bottom:12px}
-.portal-card h3{font-size:1.05rem;font-weight:700;margin-bottom:6px}
-.portal-card p{font-size:.8rem;opacity:.8}
+.portal-cards{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;max-width:900px;margin:0 auto}
+.portal-card{background:rgba(255,255,255,.10);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:28px 22px;cursor:pointer;transition:.25s;min-width:220px;text-align:center;color:#fff}
+.portal-card:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+.portal-card-icon{width:52px;height:52px;background:rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.portal-card h3{font-size:1rem;font-weight:600;margin-bottom:6px;font-family:'DM Serif Display',serif}
+.portal-card p{font-size:.79rem;opacity:.78}
 
 /* ── COMMON ── */
 .container{max-width:1100px;margin:0 auto;padding:28px 20px}
 .page-header{margin-bottom:24px}
-.page-header h2{font-size:1.5rem;font-weight:800;color:var(--teal-dark)}
+.page-header h2{font-size:1.4rem;font-weight:600;color:var(--teal-dark);font-family:'DM Serif Display',serif}
 .page-header p{color:var(--gray);font-size:.9rem;margin-top:4px}
 .card{background:#fff;border-radius:var(--r);padding:24px;box-shadow:var(--shadow);border:1px solid var(--border)}
 .card-sm{background:#fff;border-radius:10px;padding:16px;box-shadow:0 2px 12px rgba(1,107,119,.07);border:1px solid var(--border)}
@@ -75,34 +78,38 @@ label{display:block;font-size:.83rem;font-weight:600;color:var(--teal-dark);marg
 input,select,textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:.9rem;font-family:inherit;outline:none;transition:.2s;background:#fafffe}
 input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(1,107,119,.10)}
 textarea{min-height:90px;resize:vertical}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:40px;font-weight:700;font-size:.88rem;cursor:pointer;border:none;transition:.2s;font-family:inherit}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;border-radius:6px;font-weight:600;font-size:.87rem;cursor:pointer;border:none;transition:.18s;font-family:inherit}
 .btn-primary{background:var(--teal);color:#fff}
-.btn-primary:hover{background:var(--teal-dark);transform:translateY(-1px)}
+.btn-primary:hover{background:var(--teal-dark)}
 .btn-red{background:var(--red);color:#fff}
-.btn-red:hover{background:#c1121f}
-.btn-outline{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.btn-red:hover{background:#a93226}
+.btn-outline{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
 .btn-outline:hover{background:var(--teal-light)}
 .btn-green{background:var(--green);color:#fff}
-.btn-amber{background:var(--amber);color:var(--dark)}
-.btn-sm{padding:7px 16px;font-size:.8rem}
+.btn-amber{background:var(--amber);color:#fff}
+.btn-sm{padding:6px 14px;font-size:.79rem}
 
 /* ── BADGE ── */
-.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.75rem;font-weight:700}
-.badge-green{background:#d1fae5;color:#065f46}
-.badge-red{background:#fee2e2;color:#991b1b}
-.badge-amber{background:#fef3c7;color:#92400e}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:4px;font-size:.72rem;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.badge-green{background:#e6f5ee;color:#15633b}
+.badge-red{background:#fbeaea;color:#9b2c2c}
+.badge-amber{background:#fdf3e3;color:#8a4d0a}
 .badge-teal{background:var(--teal-light);color:var(--teal-dark)}
 .badge-gray{background:#f1f5f9;color:#475569}
+.badge-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.badge-dot-green{background:#1A7A4A;animation:blink 2s infinite}
+.badge-dot-red{background:#C0392B;animation:blink 1.2s infinite}
+.badge-dot-amber{background:#B7650A}
 
 /* ── STAT CARD ── */
-.stat-card{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--shadow);border:1px solid var(--border);display:flex;align-items:center;gap:16px}
-.stat-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.stat-card{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--shadow);border:1px solid var(--border);display:flex;align-items:center;gap:14px}
+.stat-icon{width:48px;height:48px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .stat-icon.teal{background:var(--teal-light)}
-.stat-icon.green{background:#d1fae5}
-.stat-icon.red{background:#fee2e2}
-.stat-icon.amber{background:#fef3c7}
-.stat-num{font-size:1.6rem;font-weight:800;color:var(--dark);line-height:1}
-.stat-label{font-size:.8rem;color:var(--gray);margin-top:3px}
+.stat-icon.green{background:#e6f5ee}
+.stat-icon.red{background:#fbeaea}
+.stat-icon.amber{background:#fdf3e3}
+.stat-num{font-size:1.55rem;font-weight:700;color:var(--dark);line-height:1;font-family:'DM Serif Display',serif}
+.stat-label{font-size:.76rem;color:var(--gray);margin-top:4px;letter-spacing:.4px;text-transform:uppercase}
 
 /* ── QUEUE ── */
 .queue-bar{background:var(--border);border-radius:40px;height:12px;overflow:hidden;margin:8px 0}
@@ -110,12 +117,12 @@ textarea{min-height:90px;resize:vertical}
 .token-badge{background:var(--teal);color:#fff;font-size:2.2rem;font-weight:800;width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
 
 /* ── DOCTOR CARD ── */
-.doc-card{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--shadow);border:1px solid var(--border)}
-.doc-avatar{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:var(--teal-light);flex-shrink:0}
-.doc-status{display:flex;align-items:center;gap:5px;font-size:.78rem;font-weight:600}
-.status-dot{width:9px;height:9px;border-radius:50%}
-.available .status-dot{background:var(--green)}
-.busy .status-dot{background:var(--red)}
+.doc-card{background:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.doc-avatar{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--teal-light);flex-shrink:0}
+.doc-status{display:flex;align-items:center;gap:5px;font-size:.78rem;font-weight:500}
+.status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.available .status-dot{background:var(--green);animation:blink 2s infinite}
+.busy .status-dot{background:var(--red);animation:blink 1.2s infinite}
 .away .status-dot{background:var(--amber)}
 
 /* ── BED MAP ── */
@@ -127,11 +134,11 @@ textarea{min-height:90px;resize:vertical}
 .bed-cell:hover{transform:scale(1.08)}
 
 /* ── TABLE ── */
-.tbl{width:100%;border-collapse:collapse;font-size:.85rem}
-.tbl th{background:var(--teal-light);color:var(--teal-dark);padding:10px 14px;text-align:left;font-weight:700;font-size:.78rem}
-.tbl td{padding:10px 14px;border-bottom:1px solid var(--border)}
+.tbl{width:100%;border-collapse:collapse;font-size:.84rem}
+.tbl th{background:var(--teal-light);color:var(--teal-dark);padding:9px 13px;text-align:left;font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.4px}
+.tbl td{padding:9px 13px;border-bottom:1px solid var(--border)}
 .tbl tr:last-child td{border-bottom:none}
-.tbl tr:hover td{background:#f7fffe}
+.tbl tr:hover td{background:#f2f9fa}
 
 /* ── TIMELINE ── */
 .timeline{position:relative;padding-left:28px}
@@ -457,8 +464,8 @@ textarea{min-height:90px;resize:vertical}
 .notif.show{transform:none;opacity:1}
 
 /* tabs inside portal */
-.sub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.sub-tab{padding:8px 18px;border-radius:40px;font-size:.82rem;font-weight:600;cursor:pointer;background:#fff;border:1.5px solid var(--border);color:var(--gray);transition:.2s}
+.sub-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}
+.sub-tab{padding:7px 16px;border-radius:5px;font-size:.81rem;font-weight:500;cursor:pointer;background:#fff;border:1px solid var(--border);color:var(--gray);transition:.18s;display:flex;align-items:center;gap:6px}
 .sub-tab.active{background:var(--teal);color:#fff;border-color:var(--teal)}
 
 .section-divider{height:1px;background:var(--border);margin:24px 0}
@@ -476,15 +483,15 @@ textarea{min-height:90px;resize:vertical}
 <!-- SOS MODAL -->
 <div class="modal-overlay" id="sosModal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('sosModal')">✕</button>
+    <button class="modal-close" onclick="closeModal('sosModal')" aria-label="Close" style="background:none;border:none;cursor:pointer;color:var(--gray);line-height:1;padding:4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <div class="emergency-section">
-      <div class="sos-big">🚨</div>
+      <div class="sos-big"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation:pulse2 1.5s infinite"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
       <h2 style="font-size:1.6rem;margin:12px 0 8px" data-en="EMERGENCY SOS" data-hi="आपातकालीन SOS">EMERGENCY SOS</h2>
       <p style="opacity:.85;margin-bottom:24px" data-en="Ambulance is being dispatched to your location. Stay calm." data-hi="एम्बुलेंस आपके स्थान पर भेजी जा रही है। शांत रहें।">Ambulance is being dispatched to your location. Stay calm.</p>
       <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:16px;margin-bottom:20px;font-size:.9rem">
-        <div>🚑 <strong data-en="Ambulance ETA: 8 minutes" data-hi="एम्बुलेंस ETA: 8 मिनट">Ambulance ETA: 8 minutes</strong></div>
-        <div style="margin-top:6px">📍 <span data-en="GPS Location Shared" data-hi="GPS स्थान साझा किया">GPS Location Shared</span></div>
-        <div style="margin-top:6px">📞 <span data-en="Emergency No: 102" data-hi="आपातकालीन नं: 102">Emergency No: 102</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M12 2a5 5 0 015 5v4H7V7a5 5 0 015-5z"/></svg><strong data-en="Ambulance ETA: 8 minutes" data-hi="एम्बुलेंस ETA: 8 मिनट">Ambulance ETA: 8 minutes</strong></div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-en="GPS Location Shared" data-hi="GPS स्थान साझा किया">GPS Location Shared</span></div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.82 19.79 19.79 0 01.11 2.25 2 2 0 012.09.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><span data-en="Emergency No: 102" data-hi="आपातकालीन नं: 102">Emergency No: 102</span></div>
       </div>
       <button class="btn btn-primary" style="background:#fff;color:var(--red)" onclick="closeModal('sosModal')" data-en="Cancel Emergency" data-hi="आपातकाल रद्द करें">Cancel Emergency</button>
     </div>
@@ -494,7 +501,7 @@ textarea{min-height:90px;resize:vertical}
 <!-- APPOINTMENT MODAL -->
 <div class="modal-overlay" id="apptModal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('apptModal')">✕</button>
+    <button class="modal-close" onclick="closeModal('apptModal')" aria-label="Close" style="background:none;border:none;cursor:pointer;color:var(--gray);line-height:1;padding:4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <div id="apptForm">
       <h3 style="font-size:1.2rem;font-weight:800;color:var(--teal-dark);margin-bottom:4px" data-en="Book Appointment" data-hi="अपॉइंटमेंट बुक करें">Book Appointment</h3>
       <p style="color:var(--gray);font-size:.85rem;margin-bottom:20px" data-en="Fill details below to confirm your slot" data-hi="अपना स्लॉट कन्फर्म करने के लिए विवरण भरें">Fill details below to confirm your slot</p>
@@ -563,10 +570,10 @@ textarea{min-height:90px;resize:vertical}
         <label data-en="ABHA ID (Optional)" data-hi="ABHA ID (वैकल्पिक)">ABHA ID (Optional)</label>
         <input type="text" id="appt_abha" placeholder="14-digit ABHA number"/>
       </div>
-      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px" onclick="confirmAppointment()" data-en="✓ Confirm Appointment" data-hi="✓ अपॉइंटमेंट कन्फर्म करें">✓ Confirm Appointment</button>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px" onclick="confirmAppointment()" data-en="Confirm Appointment" data-hi="अपॉइंटमेंट कन्फर्म करें"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span data-en="Confirm Appointment" data-hi="अपॉइंटमेंट कन्फर्म करें">Confirm Appointment</span></button>
     </div>
     <div class="success-anim" id="apptSuccess" style="display:none">
-      <div class="success-icon">✅</div>
+      <div class="success-icon"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#1A7A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation:pop .4s ease"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg></div>
       <h3 style="font-size:1.2rem;font-weight:800;color:var(--teal-dark);margin:12px 0 6px" data-en="Appointment Confirmed!" data-hi="अपॉइंटमेंट कन्फर्म हो गई!">Appointment Confirmed!</h3>
       <p style="color:var(--gray);font-size:.9rem;margin-bottom:16px" data-en="Your token number is:" data-hi="आपका टोकन नंबर है:">Your token number is:</p>
       <div class="token-badge" id="confirmedToken">42</div>
@@ -579,11 +586,11 @@ textarea{min-height:90px;resize:vertical}
 <!-- PRESCRIPTION MODAL -->
 <div class="modal-overlay" id="rxModal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('rxModal')">✕</button>
+    <button class="modal-close" onclick="closeModal('rxModal')" aria-label="Close" style="background:none;border:none;cursor:pointer;color:var(--gray);line-height:1;padding:4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <h3 style="font-size:1.1rem;font-weight:800;color:var(--teal-dark);margin-bottom:16px" data-en="Write Prescription" data-hi="पर्चा लिखें">Write Prescription</h3>
     <div class="rx-pad">
       <div class="rx-header">
-        <span style="font-size:1.8rem">💊</span>
+        <div style="width:38px;height:38px;background:var(--teal-light);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20H4a2 2 0 01-2-2V5c0-1.1.9-2 2-2h3.93a2 2 0 011.66.9l.82 1.2a2 2 0 001.66.9H20a2 2 0 012 2v2"/><circle cx="17" cy="17" r="3"/><path d="M21 21l-1.5-1.5"/></svg></div>
         <div>
           <div style="font-weight:800;color:var(--teal-dark)" data-en="Apna Saathi Digital Prescription" data-hi="अपना साथी डिजिटल पर्चा">Apna Saathi Digital Prescription</div>
           <div style="font-size:.78rem;color:var(--gray)" id="rxDocName">Dr. Sameer Verma — Cardiology</div>
@@ -611,17 +618,17 @@ textarea{min-height:90px;resize:vertical}
         <textarea id="rx_notes" placeholder="Additional instructions..." style="min-height:70px"></textarea>
       </div>
     </div>
-    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px" onclick="savePrescription()" data-en="💾 Save & Send to Pharmacy" data-hi="💾 सहेजें और फार्मेसी को भेजें">💾 Save & Send to Pharmacy</button>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px" onclick="savePrescription()" data-en="Save & Send to Pharmacy" data-hi="सहेजें और फार्मेसी को भेजें"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> <span data-en="Save &amp; Send to Pharmacy" data-hi="सहेजें और फार्मेसी को भेजें">Save &amp; Send to Pharmacy</span></button>
   </div>
 </div>
 
 <!-- PATIENT LOGIN MODAL -->
 <div class="modal-overlay" id="patientLoginModal">
   <div class="modal" style="max-width:420px">
-    <button class="modal-close" onclick="closeModal('patientLoginModal')">✕</button>
+    <button class="modal-close" onclick="closeModal('patientLoginModal')" aria-label="Close" style="background:none;border:none;cursor:pointer;color:var(--gray);line-height:1;padding:4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <div style="text-align:center;margin-bottom:24px">
-      <div style="font-size:3rem;margin-bottom:12px">👤</div>
-      <h3 style="font-size:1.3rem;font-weight:800;color:var(--teal-dark)" data-en="Patient Login" data-hi="मरीज़ लॉगिन">Patient Login</h3>
+      <div style="width:56px;height:56px;background:var(--teal-light);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <h3 style="font-size:1.2rem;font-weight:700;color:var(--teal-dark);font-family:'DM Serif Display',serif" data-en="Patient Login" data-hi="मरीज़ लॉगिन">Patient Login</h3>
       <p style="color:var(--gray);font-size:.85rem;margin-top:4px" data-en="Access your appointments, records & queue" data-hi="अपनी अपॉइंटमेंट, रिकॉर्ड और कतार देखें">Access your appointments, records & queue</p>
     </div>
     <div class="form-group">
@@ -645,10 +652,10 @@ textarea{min-height:90px;resize:vertical}
 <!-- PATIENT REGISTRATION MODAL -->
 <div class="modal-overlay" id="patientRegModal">
   <div class="modal" style="max-width:480px">
-    <button class="modal-close" onclick="closeModal('patientRegModal')">✕</button>
+    <button class="modal-close" onclick="closeModal('patientRegModal')" aria-label="Close" style="background:none;border:none;cursor:pointer;color:var(--gray);line-height:1;padding:4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <div style="text-align:center;margin-bottom:20px">
-      <div style="font-size:2.5rem;margin-bottom:10px">🆕</div>
-      <h3 style="font-size:1.2rem;font-weight:800;color:var(--teal-dark)" data-en="Patient Registration" data-hi="मरीज़ रजिस्ट्रेशन">Patient Registration</h3>
+      <div style="width:56px;height:56px;background:var(--teal-light);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></div>
+      <h3 style="font-size:1.2rem;font-weight:700;color:var(--teal-dark);font-family:'DM Serif Display',serif" data-en="Patient Registration" data-hi="मरीज़ रजिस्ट्रेशन">Patient Registration</h3>
     </div>
     <div class="grid2">
       <div class="form-group">
@@ -688,7 +695,7 @@ textarea{min-height:90px;resize:vertical}
         <input type="password" id="reg_cpass" placeholder="Re-enter password"/>
       </div>
     </div>
-    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="patientRegister()" data-en="✓ Register & Get ABHA" data-hi="✓ रजिस्टर करें और ABHA पाएं">✓ Register & Get ABHA</button>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="patientRegister()" data-en="Register & Get ABHA" data-hi="रजिस्टर करें और ABHA पाएं"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span data-en="Register &amp; Get ABHA" data-hi="रजिस्टर करें और ABHA पाएं">Register &amp; Get ABHA</span></button>
     <p style="text-align:center;font-size:.75rem;color:var(--gray);margin-top:12px" data-en="By registering, you agree to receive SMS updates on your phone." data-hi="रजिस्टर करके, आप अपने फोन पर SMS अपडेट प्राप्त करने के लिए सहमत होते हैं।">By registering, you agree to receive SMS updates on your phone.</p>
   </div>
 </div>
@@ -696,10 +703,10 @@ textarea{min-height:90px;resize:vertical}
 <!-- DOCTOR LOGIN MODAL -->
 <div class="modal-overlay" id="doctorLoginModal">
   <div class="modal" style="max-width:420px">
-    <button class="modal-close" onclick="closeModal('doctorLoginModal')">✕</button>
+    <button class="modal-close" onclick="closeModal('doctorLoginModal')" aria-label="Close" style="background:none;border:none;cursor:pointer;color:var(--gray);line-height:1;padding:4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <div style="text-align:center;margin-bottom:24px">
-      <div style="font-size:3rem;margin-bottom:12px">👨‍⚕️</div>
-      <h3 style="font-size:1.3rem;font-weight:800;color:var(--teal-dark)" data-en="Doctor Login" data-hi="डॉक्टर लॉगिन">Doctor Login</h3>
+      <div style="width:56px;height:56px;background:var(--teal-light);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <h3 style="font-size:1.2rem;font-weight:700;color:var(--teal-dark);font-family:'DM Serif Display',serif" data-en="Doctor Login" data-hi="डॉक्टर लॉगिन">Doctor Login</h3>
       <p style="color:var(--gray);font-size:.85rem;margin-top:4px" data-en="Access your schedule, patients & prescriptions" data-hi="अपना शेड्यूल, मरीज़ और पर्चे देखें">Access your schedule, patients & prescriptions</p>
     </div>
     <div class="form-group">
@@ -720,10 +727,10 @@ textarea{min-height:90px;resize:vertical}
 <!-- STAFF LOGIN MODAL -->
 <div class="modal-overlay" id="staffLoginModal">
   <div class="modal" style="max-width:420px">
-    <button class="modal-close" onclick="closeModal('staffLoginModal')">✕</button>
+    <button class="modal-close" onclick="closeModal('staffLoginModal')" aria-label="Close" style="background:none;border:none;cursor:pointer;color:var(--gray);line-height:1;padding:4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <div style="text-align:center;margin-bottom:24px">
-      <div style="font-size:3rem;margin-bottom:12px">🏛️</div>
-      <h3 style="font-size:1.3rem;font-weight:800;color:var(--teal-dark)" data-en="Staff / Admin Login" data-hi="स्टाफ / एडमिन लॉगिन">Staff / Admin Login</h3>
+      <div style="width:56px;height:56px;background:var(--teal-light);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+      <h3 style="font-size:1.2rem;font-weight:700;color:var(--teal-dark);font-family:'DM Serif Display',serif" data-en="Staff / Admin Login" data-hi="स्टाफ / एडमिन लॉगिन">Staff / Admin Login</h3>
       <p style="color:var(--gray);font-size:.85rem;margin-top:4px" data-en="Hospital management, inventory & staff dashboard" data-hi="अस्पताल प्रबंधन, इन्वेंट्री और स्टाफ डैशबोर्ड">Hospital management, inventory & staff dashboard</p>
     </div>
     <div class="form-group">
@@ -737,11 +744,11 @@ textarea{min-height:90px;resize:vertical}
     <div class="form-group">
       <label data-en="Select Role" data-hi="भूमिका चुनें">Select Role</label>
       <select id="staff_role">
-        <option value="admin">🏛️ Admin</option>
-        <option value="nurse">🏥 Nurse</option>
-        <option value="pharmacist">💊 Pharmacist</option>
-        <option value="lab">🔬 Lab Technician</option>
-        <option value="receptionist">📋 Receptionist</option>
+        <option value="admin">Admin</option>
+        <option value="nurse">Nurse</option>
+        <option value="pharmacist">Pharmacist</option>
+        <option value="lab">Lab Technician</option>
+        <option value="receptionist">Receptionist</option>
       </select>
     </div>
     <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="staffLogin()" data-en="Login to Staff Portal" data-hi="स्टाफ पोर्टल में लॉगिन करें">Login to Staff Portal</button>
@@ -754,21 +761,21 @@ textarea{min-height:90px;resize:vertical}
 <!-- NAV -->
 <nav>
   <div class="nav-logo">
-    <span>🤝</span>
+    <div class="nav-logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
     <span data-en="Apna Saathi" data-hi="अपना साथी">Apna Saathi</span>
   </div>
   <div class="nav-right">
-    <button class="lang-btn" onclick="toggleLang()" id="langBtn">🌐 हिंदी</button>
-    <button class="sos-btn" onclick="openModal('sosModal')">🚨 <span data-en="SOS" data-hi="SOS">SOS</span></button>
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">हिंदी</button>
+    <button class="sos-btn" onclick="openModal('sosModal')"><div class="sos-pulse-dot"></div><span data-en="Emergency" data-hi="आपातकाल">Emergency</span></button>
   </div>
 </nav>
 
 <!-- TABS -->
 <div class="portal-tabs">
-  <div class="portal-tab active" onclick="showSection('home')" data-en="🏠 Home" data-hi="🏠 होम">🏠 Home</div>
-  <div class="portal-tab" onclick="openModal('patientLoginModal')" data-en="👤 Patient Portal" data-hi="👤 मरीज़ पोर्टल">👤 Patient Portal</div>
-  <div class="portal-tab" onclick="openModal('doctorLoginModal')" data-en="👨‍⚕️ Doctor Portal" data-hi="👨‍⚕️ डॉक्टर पोर्टल">👨‍⚕️ Doctor Portal</div>
-  <div class="portal-tab" onclick="openModal('staffLoginModal')" data-en="🏛️ Staff Portal" data-hi="🏛️ स्टाफ पोर्टल">🏛️ Staff Portal</div>
+  <div class="portal-tab active" onclick="showSection('home')" data-en="Home" data-hi="होम"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> <span data-en="Home" data-hi="होम">Home</span></div>
+  <div class="portal-tab" onclick="openModal('patientLoginModal')" data-en="Patient Portal" data-hi="मरीज़ पोर्टल"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> <span data-en="Patient Portal" data-hi="मरीज़ पोर्टल">Patient Portal</span></div>
+  <div class="portal-tab" onclick="openModal('doctorLoginModal')" data-en="Doctor Portal" data-hi="डॉक्टर पोर्टल"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> <span data-en="Doctor Portal" data-hi="डॉक्टर पोर्टल">Doctor Portal</span></div>
+  <div class="portal-tab" onclick="openModal('staffLoginModal')" data-en="Staff Portal" data-hi="स्टाफ पोर्टल"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg> <span data-en="Staff Portal" data-hi="स्टाफ पोर्टल">Staff Portal</span></div>
 </div>
 
 <!-- ══════════════ HOME ══════════════ -->
@@ -784,17 +791,17 @@ textarea{min-height:90px;resize:vertical}
     </div>
     <div class="portal-cards">
       <div class="portal-card" onclick="openModal('patientLoginModal')">
-        <div class="icon">👤</div>
+        <div class="portal-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
         <h3 data-en="Patient Portal" data-hi="मरीज़ पोर्टल">Patient Portal</h3>
         <p data-en="Book appointments, track queue, access records" data-hi="अपॉइंटमेंट बुक करें, कतार ट्रैक करें, रिकॉर्ड देखें">Book appointments, track queue, access records</p>
       </div>
       <div class="portal-card" onclick="openModal('doctorLoginModal')">
-        <div class="icon">👨‍⚕️</div>
+        <div class="portal-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
         <h3 data-en="Doctor Portal" data-hi="डॉक्टर पोर्टल">Doctor Portal</h3>
         <p data-en="View schedule, write prescriptions, manage patients" data-hi="शेड्यूल देखें, पर्चे लिखें, मरीज़ प्रबंधन">View schedule, write prescriptions, manage patients</p>
       </div>
       <div class="portal-card" onclick="openModal('staffLoginModal')">
-        <div class="icon">🏛️</div>
+        <div class="portal-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
         <h3 data-en="Staff Portal" data-hi="स्टाफ पोर्टल">Staff Portal</h3>
         <p data-en="Hospital dashboard, beds, inventory, staff" data-hi="अस्पताल डैशबोर्ड, बेड, इन्वेंट्री, स्टाफ">Hospital dashboard, beds, inventory, staff</p>
       </div>
@@ -821,13 +828,13 @@ textarea{min-height:90px;resize:vertical}
 <div class="section" id="sec-patient">
   <div class="container">
     <div class="sub-tabs">
-      <div class="sub-tab active" onclick="showSubTab('pt','dashboard')" data-en="📊 Dashboard" data-hi="📊 डैशबोर्ड">📊 Dashboard</div>
-      <div class="sub-tab" onclick="showSubTab('pt','book')" data-en="📅 Book Appointment" data-hi="📅 अपॉइंटमेंट बुक">📅 Book Appointment</div>
-      <div class="sub-tab" onclick="showSubTab('pt','queue')" data-en="⏱️ Live Queue" data-hi="⏱️ लाइव कतार">⏱️ Live Queue</div>
-      <div class="sub-tab" onclick="showSubTab('pt','vault')" data-en="📁 Health Vault" data-hi="📁 हेल्थ वॉल्ट">📁 Health Vault</div>
-      <div class="sub-tab" onclick="showSubTab('pt','doctors')" data-en="🩺 Find Doctor" data-hi="🩺 डॉक्टर खोजें">🩺 Find Doctor</div>
-      <div class="sub-tab" onclick="showSubTab('pt','history')" data-en="📜 History" data-hi="📜 इतिहास">📜 History</div>
-      <div class="sub-tab" onclick="showSubTab('pt','emergency')" data-en="🚨 Emergency" data-hi="🚨 आपातकाल">🚨 Emergency</div>
+      <div class="sub-tab active" onclick="showSubTab('pt','dashboard')" data-en="Dashboard" data-hi="डैशबोर्ड">Dashboard</div>
+      <div class="sub-tab" onclick="showSubTab('pt','book')" data-en="Book Appointment" data-hi="अपॉइंटमेंट बुक">Book Appointment</div>
+      <div class="sub-tab" onclick="showSubTab('pt','queue')" data-en="Live Queue" data-hi="लाइव कतार"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Live Queue</div>
+      <div class="sub-tab" onclick="showSubTab('pt','vault')" data-en="Health Vault" data-hi="हेल्थ वॉल्ट">Health Vault</div>
+      <div class="sub-tab" onclick="showSubTab('pt','doctors')" data-en="Find Doctor" data-hi="डॉक्टर खोजें">Find Doctor</div>
+      <div class="sub-tab" onclick="showSubTab('pt','history')" data-en="History" data-hi="इतिहास">History</div>
+      <div class="sub-tab" onclick="showSubTab('pt','emergency')" data-en="Emergency" data-hi="आपातकाल">Emergency</div>
     </div>
 
     <!-- PT DASHBOARD -->
@@ -837,10 +844,10 @@ textarea{min-height:90px;resize:vertical}
         <p data-en="Welcome back, Ramesh Kumar" data-hi="वापस स्वागत है, रमेश कुमार">Welcome back, Ramesh Kumar</p>
       </div>
       <div class="grid4" style="margin-bottom:24px">
-        <div class="stat-card"><div class="stat-icon teal">📅</div><div><div class="stat-num">3</div><div class="stat-label" data-en="Upcoming Appointments" data-hi="आगामी अपॉइंटमेंट">Upcoming Appointments</div></div></div>
-        <div class="stat-card"><div class="stat-icon amber">🎫</div><div><div class="stat-num">A-42</div><div class="stat-label" data-en="Current Token" data-hi="वर्तमान टोकन">Current Token</div></div></div>
-        <div class="stat-card"><div class="stat-icon green">📋</div><div><div class="stat-num">8</div><div class="stat-label" data-en="Reports Available" data-hi="रिपोर्ट उपलब्ध">Reports Available</div></div></div>
-        <div class="stat-card"><div class="stat-icon red">💊</div><div><div class="stat-num">2</div><div class="stat-label" data-en="Active Prescriptions" data-hi="सक्रिय पर्चे">Active Prescriptions</div></div></div>
+        <div class="stat-card"><div class="stat-icon teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="stat-num">3</div><div class="stat-label" data-en="Upcoming Appointments" data-hi="आगामी अपॉइंटमेंट">Upcoming Appointments</div></div></div>
+        <div class="stat-card"><div class="stat-icon amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3H8"/><path d="M12 3v4"/></svg></div><div><div class="stat-num">A-42</div><div class="stat-label" data-en="Current Token" data-hi="वर्तमान टोकन">Current Token</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div><div class="stat-num">8</div><div class="stat-label" data-en="Reports Available" data-hi="रिपोर्ट उपलब्ध">Reports Available</div></div></div>
+        <div class="stat-card"><div class="stat-icon red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6.5A7.5 7.5 0 0 0 5.5 8c0 7.5 7.5 13.5 7.5 13.5s7.5-6 7.5-13.5a7.5 7.5 0 0 0-1.5-4.5"/><path d="M12 12h.01"/><path d="M8 12h.01"/><path d="M16 12h.01"/></svg></div><div><div class="stat-num">2</div><div class="stat-label" data-en="Active Prescriptions" data-hi="सक्रिय पर्चे">Active Prescriptions</div></div></div>
       </div>
       <div class="grid2">
         <div class="card">
@@ -864,14 +871,14 @@ textarea{min-height:90px;resize:vertical}
         <div class="card">
           <h3 style="font-weight:700;margin-bottom:16px;color:var(--teal-dark)" data-en="Health Reminders" data-hi="स्वास्थ्य अनुस्मारक">Health Reminders</h3>
           <div style="display:flex;flex-direction:column;gap:10px">
-            <div style="display:flex;align-items:center;gap:10px;padding:10px;background:#fef3c7;border-radius:8px">
-              <span>💊</span><span style="font-size:.85rem" data-en="Take Amlodipine 5mg — 8:00 PM" data-hi="अम्लोडिपाइन 5mg लें — रात 8:00">Take Amlodipine 5mg — 8:00 PM</span>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px;background:#fdf3e3;border-radius:8px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6.5A7.5 7.5 0 0 0 5.5 8c0 7.5 7.5 13.5 7.5 13.5s7.5-6 7.5-13.5a7.5 7.5 0 0 0-1.5-4.5"/></svg><span style="font-size:.85rem" data-en="Take Amlodipine 5mg — 8:00 PM" data-hi="अम्लोडिपाइन 5mg लें — रात 8:00">Take Amlodipine 5mg — 8:00 PM</span>
             </div>
-            <div style="display:flex;align-items:center;gap:10px;padding:10px;background:#d1fae5;border-radius:8px">
-              <span>🩸</span><span style="font-size:.85rem" data-en="Blood test due — Tomorrow" data-hi="रक्त परीक्षण बाकी — कल">Blood test due — Tomorrow</span>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px;background:#e6f5ee;border-radius:8px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span style="font-size:.85rem" data-en="Blood test due — Tomorrow" data-hi="रक्त परीक्षण बाकी — कल">Blood test due — Tomorrow</span>
             </div>
-            <div style="display:flex;align-items:center;gap:10px;padding:10px;background:#fee2e2;border-radius:8px">
-              <span>📋</span><span style="font-size:.85rem" data-en="Follow-up pending with Dr. Rao" data-hi="डॉ. राव के साथ फॉलो-अप बाकी">Follow-up pending with Dr. Rao</span>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px;background:#fbeaea;border-radius:8px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span style="font-size:.85rem" data-en="Follow-up pending with Dr. Rao" data-hi="डॉ. राव के साथ फॉलो-अप बाकी">Follow-up pending with Dr. Rao</span>
             </div>
           </div>
         </div>
@@ -952,10 +959,10 @@ textarea{min-height:90px;resize:vertical}
           <input type="text" id="f_abha" placeholder="14-digit ABHA number"/>
         </div>
         <div id="bookSuccess" class="success-box">
-          <strong>✅ <span data-en="Appointment Confirmed!" data-hi="अपॉइंटमेंट कन्फर्म!">Appointment Confirmed!</span></strong>
+          <strong><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15633b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg><span data-en="Appointment Confirmed!" data-hi="अपॉइंटमेंट कन्फर्म!">Appointment Confirmed!</span></strong>
           <div id="bookDetails" style="margin-top:8px;font-size:.85rem"></div>
         </div>
-        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="bookMainAppt()" data-en="✓ Confirm Appointment" data-hi="✓ अपॉइंटमेंट कन्फर्म करें">✓ Confirm Appointment</button>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="bookMainAppt()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span data-en="Confirm Appointment" data-hi="अपॉइंटमेंट कन्फर्म करें">Confirm Appointment</span></button>
       </div>
     </div>
 
@@ -978,16 +985,16 @@ textarea{min-height:90px;resize:vertical}
             <div style="font-size:1.4rem;font-weight:800;color:var(--teal)">~22 min</div>
             <div style="font-size:.8rem;color:var(--gray)" data-en="Estimated wait time" data-hi="अनुमानित प्रतीक्षा समय">Estimated wait time</div>
           </div>
-          <button class="btn btn-primary btn-sm" style="margin-top:14px" onclick="refreshQueue()" data-en="🔄 Refresh" data-hi="🔄 रिफ्रेश करें">🔄 Refresh</button>
+          <button class="btn btn-primary btn-sm" style="margin-top:14px" onclick="refreshQueue()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg> <span data-en="Refresh" data-hi="रिफ्रेश करें">Refresh</span></button>
         </div>
         <div class="card">
           <h3 style="font-weight:700;margin-bottom:14px;color:var(--teal-dark)" data-en="Queue Status" data-hi="कतार स्थिति">Queue Status</h3>
           <div id="queueList"></div>
           <div class="section-divider"></div>
           <div style="font-size:.82rem;color:var(--gray)">
-            <div style="margin-bottom:6px">🏥 <span data-en="OPD Room: 204, Block B" data-hi="OPD कक्ष: 204, ब्लॉक B">OPD Room: 204, Block B</span></div>
-            <div style="margin-bottom:6px">👨‍⚕️ <span data-en="Dr. Sameer Verma — Available" data-hi="डॉ. समीर वर्मा — उपलब्ध">Dr. Sameer Verma — Available</span></div>
-            <div>⏰ <span data-en="OPD Hours: 9 AM – 1 PM" data-hi="OPD समय: सुबह 9 – दोपहर 1">OPD Hours: 9 AM – 1 PM</span></div>
+            <div style="margin-bottom:6px">< svg width="14"... <span data-en="OPD Room: 204, Block B" data-hi="OPD कक्ष: 204, ब्लॉक B">OPD Room: 204, Block B</span></div>
+            <div style="margin-bottom:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> <span data-en="Dr. Sameer Verma — Available" data-hi="डॉ. समीर वर्मा — उपलब्ध">Dr. Sameer Verma — Available</span></div>
+            <div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> <span data-en="OPD Hours: 9 AM – 1 PM" data-hi="OPD समय: सुबह 9 – दोपहर 1">OPD Hours: 9 AM – 1 PM</span></div>
           </div>
         </div>
       </div>
@@ -1001,16 +1008,16 @@ textarea{min-height:90px;resize:vertical}
       </div>
       <div class="grid2" style="margin-bottom:16px">
         <div class="card">
-          <h3 style="font-weight:700;margin-bottom:14px;color:var(--teal-dark)" data-en="📋 Reports" data-hi="📋 रिपोर्ट">📋 Reports</h3>
+          <h3 style="font-weight:700;margin-bottom:14px;color:var(--teal-dark)" data-en="Reports" data-hi="रिपोर्ट">Reports</h3>
           <div id="reportsList"></div>
         </div>
         <div class="card">
-          <h3 style="font-weight:700;margin-bottom:14px;color:var(--teal-dark)" data-en="💊 Prescriptions" data-hi="💊 पर्चे">💊 Prescriptions</h3>
+          <h3 style="font-weight:700;margin-bottom:14px;color:var(--teal-dark)" data-en="Prescriptions" data-hi="पर्चे">Prescriptions</h3>
           <div id="prescriptionsList"></div>
         </div>
       </div>
       <div class="card">
-        <h3 style="font-weight:700;margin-bottom:14px;color:var(--teal-dark)" data-en="📤 Upload New Document" data-hi="📤 नया दस्तावेज़ अपलोड करें">📤 Upload New Document</h3>
+        <h3 style="font-weight:700;margin-bottom:14px;color:var(--teal-dark)" data-en="Upload New Document" data-hi="नया दस्तावेज़ अपलोड करें">Upload New Document</h3>
         <div class="grid2">
           <div class="form-group">
             <label data-en="Document Type" data-hi="दस्तावेज़ का प्रकार">Document Type</label>
@@ -1063,10 +1070,10 @@ textarea{min-height:90px;resize:vertical}
         <h2 data-en="Emergency Services" data-hi="आपातकालीन सेवाएं">Emergency Services</h2>
       </div>
       <div class="emergency-section" style="margin-bottom:20px">
-        <div class="sos-big">🚨</div>
+        <div class="sos-big"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation:pulse2 1.5s infinite"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
         <h2 style="font-size:1.5rem;margin:12px 0 8px" data-en="Medical Emergency?" data-hi="चिकित्सा आपातकाल?">Medical Emergency?</h2>
         <p style="opacity:.85;margin-bottom:20px" data-en="Press the button below to immediately dispatch an ambulance to your location." data-hi="तुरंत एम्बुलेंस भेजने के लिए नीचे बटन दबाएं।">Press the button below to immediately dispatch an ambulance to your location.</p>
-        <button class="btn" style="background:#fff;color:var(--red);font-size:1.1rem;padding:14px 36px" onclick="openModal('sosModal')" data-en="🚑 CALL AMBULANCE NOW" data-hi="🚑 अभी एम्बुलेंस बुलाएं">🚑 CALL AMBULANCE NOW</button>
+        <button class="btn btn-red" style="font-size:1rem;padding:14px 36px;background:#fff;color:var(--red)" onclick="openModal('sosModal')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.82 19.79 19.79 0 01.11 2.25 2 2 0 012.09.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> <span data-en="CALL AMBULANCE NOW" data-hi="अभी एम्बुलेंस बुलाएं">CALL AMBULANCE NOW</span></button>
       </div>
       <div class="grid2">
         <div class="card">
@@ -1098,7 +1105,7 @@ textarea{min-height:90px;resize:vertical}
             <label data-en="Location / Address" data-hi="स्थान / पता">Location / Address</label>
             <input type="text" id="em_loc" placeholder="Current address or landmark"/>
           </div>
-          <button class="btn btn-red" style="width:100%;justify-content:center" onclick="submitEmergency()" data-en="🚑 Send Emergency Request" data-hi="🚑 आपातकालीन अनुरोध भेजें">🚑 Send Emergency Request</button>
+          <button class="btn btn-red" style="width:100%;justify-content:center" onclick="submitEmergency()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.82 19.79 19.79 0 01.11 2.25 2 2 0 012.09.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> <span data-en="Send Emergency Request" data-hi="आपातकालीन अनुरोध भेजें">Send Emergency Request</span></button>
         </div>
       </div>
     </div>
@@ -1109,10 +1116,10 @@ textarea{min-height:90px;resize:vertical}
 <div class="section" id="sec-doctor">
   <div class="container">
     <div class="sub-tabs">
-      <div class="sub-tab active" onclick="showSubTab('dr','dashboard')" data-en="📊 My Dashboard" data-hi="📊 मेरा डैशबोर्ड">📊 My Dashboard</div>
-      <div class="sub-tab" onclick="showSubTab('dr','patients')" data-en="👥 Today's Patients" data-hi="👥 आज के मरीज़">👥 Today's Patients</div>
-      <div class="sub-tab" onclick="showSubTab('dr','prescription')" data-en="💊 Write Prescription" data-hi="💊 पर्चा लिखें">💊 Write Prescription</div>
-      <div class="sub-tab" onclick="showSubTab('dr','schedule')" data-en="📅 My Schedule" data-hi="📅 मेरा शेड्यूल">📅 My Schedule</div>
+      <div class="sub-tab active" onclick="showSubTab('dr','dashboard')" data-en="My Dashboard" data-hi="मेरा डैशबोर्ड"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> <span data-en="My Dashboard" data-hi="मेरा डैशबोर्ड">My Dashboard</span></div>
+      <div class="sub-tab" onclick="showSubTab('dr','patients')" data-en="Today's Patients" data-hi="आज के मरीज़"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg> <span data-en="Today's Patients" data-hi="आज के मरीज़">Today's Patients</span></div>
+      <div class="sub-tab" onclick="showSubTab('dr','prescription')" data-en="Write Prescription" data-hi="पर्चा लिखें"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> <span data-en="Write Prescription" data-hi="पर्चा लिखें">Write Prescription</span></div>
+      <div class="sub-tab" onclick="showSubTab('dr','schedule')" data-en="My Schedule" data-hi="मेरा शेड्यूल"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> <span data-en="My Schedule" data-hi="मेरा शेड्यूल">My Schedule</span></div>
     </div>
 
     <!-- DR DASHBOARD -->
@@ -1122,10 +1129,10 @@ textarea{min-height:90px;resize:vertical}
         <p data-en="Good morning! You have 14 patients today." data-hi="सुप्रभात! आज आपके 14 मरीज़ हैं।">Good morning! You have 14 patients today.</p>
       </div>
       <div class="grid4" style="margin-bottom:24px">
-        <div class="stat-card"><div class="stat-icon teal">👥</div><div><div class="stat-num">14</div><div class="stat-label" data-en="Today's Patients" data-hi="आज के मरीज़">Today's Patients</div></div></div>
-        <div class="stat-card"><div class="stat-icon green">✅</div><div><div class="stat-num">6</div><div class="stat-label" data-en="Seen" data-hi="देखे गए">Seen</div></div></div>
-        <div class="stat-card"><div class="stat-icon amber">⏳</div><div><div class="stat-num">8</div><div class="stat-label" data-en="Pending" data-hi="बाकी">Pending</div></div></div>
-        <div class="stat-card"><div class="stat-icon red">🚨</div><div><div class="stat-num">1</div><div class="stat-label" data-en="Emergency" data-hi="आपातकाल">Emergency</div></div></div>
+        <div class="stat-card"><div class="stat-icon teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><div><div class="stat-num">14</div><div class="stat-label" data-en="Today's Patients" data-hi="आज के मरीज़">Today's Patients</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg></div><div><div class="stat-num">6</div><div class="stat-label" data-en="Seen" data-hi="देखे गए">Seen</div></div></div>
+        <div class="stat-card"><div class="stat-icon amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="stat-num">8</div><div class="stat-label" data-en="Pending" data-hi="बाकी">Pending</div></div></div>
+        <div class="stat-card"><div class="stat-icon red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div><div class="stat-num">1</div><div class="stat-label" data-en="Emergency" data-hi="आपातकाल">Emergency</div></div></div>
       </div>
       <div class="grid2">
         <div class="card">
@@ -1175,7 +1182,7 @@ textarea{min-height:90px;resize:vertical}
       <div class="card" style="max-width:680px">
         <div class="rx-pad">
           <div class="rx-header">
-            <span style="font-size:2rem">💊</span>
+            <div style="width:38px;height:38px;background:var(--teal-light);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
             <div>
               <div style="font-weight:800;color:var(--teal-dark)" data-en="Digital Prescription — Apna Saathi" data-hi="डिजिटल पर्चा — अपना साथी">Digital Prescription — Apna Saathi</div>
               <div style="font-size:.78rem;color:var(--gray)">Dr. Sameer Verma | Cardiology | MBBS, MD | Reg: MCI-2349</div>
@@ -1218,11 +1225,11 @@ textarea{min-height:90px;resize:vertical}
           </div>
         </div>
         <div id="rxSuccessBox" class="success-box" style="margin-top:12px">
-          <strong>✅ <span data-en="Prescription saved and sent to pharmacy!" data-hi="पर्चा सहेजा गया और फार्मेसी को भेजा गया!">Prescription saved and sent to pharmacy!</span></strong>
+          <strong><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15633b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg><span data-en="Prescription saved and sent to pharmacy!" data-hi="पर्चा सहेजा गया और फार्मेसी को भेजा गया!">Prescription saved and sent to pharmacy!</span></strong>
         </div>
         <div style="display:flex;gap:10px;margin-top:16px">
-          <button class="btn btn-primary" onclick="saveDrxPrescription()" data-en="💾 Save & Send to Pharmacy" data-hi="💾 सहेजें और भेजें">💾 Save & Send to Pharmacy</button>
-          <button class="btn btn-outline" onclick="notify('Prescription sent to patient WhatsApp!')" data-en="📱 WhatsApp to Patient" data-hi="📱 मरीज़ को WhatsApp">📱 WhatsApp to Patient</button>
+          <button class="btn btn-primary" onclick="saveDrxPrescription()" data-en="Save & Send to Pharmacy" data-hi="सहेजें और भेजें"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> <span data-en="Save &amp; Send to Pharmacy" data-hi="सहेजें और फार्मेसी को भेजें">Save &amp; Send to Pharmacy</span></button>
+          <button class="btn btn-outline" onclick="notify('Prescription sent to patient WhatsApp!')" data-en="WhatsApp to Patient" data-hi="मरीज़ को WhatsApp"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.82 19.79 19.79 0 01.11 2.25 2 2 0 012.09.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> <span data-en="WhatsApp to Patient" data-hi="मरीज़ को WhatsApp">WhatsApp to Patient</span></button>
         </div>
       </div>
     </div>
@@ -1252,11 +1259,11 @@ textarea{min-height:90px;resize:vertical}
 <div class="section" id="sec-admin">
   <div class="container">
     <div class="sub-tabs">
-      <div class="sub-tab active" onclick="showSubTab('ad','dashboard')" data-en="📊 Dashboard" data-hi="📊 डैशबोर्ड">📊 Dashboard</div>
-      <div class="sub-tab" onclick="showSubTab('ad','beds')" data-en="🛏️ Bed Status" data-hi="🛏️ बेड स्थिति">🛏️ Bed Status</div>
-      <div class="sub-tab" onclick="showSubTab('ad','register')" data-en="📝 Register Patient" data-hi="📝 मरीज़ पंजीकरण">📝 Register Patient</div>
-      <div class="sub-tab" onclick="showSubTab('ad','inventory')" data-en="💊 Inventory" data-hi="💊 इन्वेंट्री">💊 Inventory</div>
-      <div class="sub-tab" onclick="showSubTab('ad','billing')" data-en="💰 Billing" data-hi="💰 बिलिंग">💰 Billing</div>
+      <div class="sub-tab active" onclick="showSubTab('ad','dashboard')" data-en="Dashboard" data-hi="डैशबोर्ड"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> <span data-en="Dashboard" data-hi="डैशबोर्ड">Dashboard</span></div>
+      <div class="sub-tab" onclick="showSubTab('ad','beds')" data-en="Bed Status" data-hi="बेड स्थिति"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V4a2 2 0 012-2h16a2 2 0 012 2v5"/><path d="M2 11v9"/><path d="M22 11v9"/><path d="M2 16h20"/></svg> <span data-en="Bed Status" data-hi="बेड स्थिति">Bed Status</span></div>
+      <div class="sub-tab" onclick="showSubTab('ad','register')" data-en="Register Patient" data-hi="मरीज़ पंजीकरण"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg> <span data-en="Register Patient" data-hi="मरीज़ पंजीकरण">Register Patient</span></div>
+      <div class="sub-tab" onclick="showSubTab('ad','inventory')" data-en="Inventory" data-hi="इन्वेंट्री"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg> <span data-en="Inventory" data-hi="इन्वेंट्री">Inventory</span></div>
+      <div class="sub-tab" onclick="showSubTab('ad','billing')" data-en="Billing" data-hi="बिलिंग"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> <span data-en="Billing" data-hi="बिलिंग">Billing</span></div>
     </div>
 
     <!-- ADMIN DASHBOARD -->
@@ -1266,10 +1273,10 @@ textarea{min-height:90px;resize:vertical}
         <p data-en="Sonipat Civil Hospital — Real-time overview" data-hi="सोनीपत सिविल अस्पताल — रियल-टाइम अवलोकन">Sonipat Civil Hospital — Real-time overview</p>
       </div>
       <div class="grid4" style="margin-bottom:24px">
-        <div class="stat-card"><div class="stat-icon teal">👥</div><div><div class="stat-num">1,284</div><div class="stat-label" data-en="Patients Today" data-hi="आज के मरीज़">Patients Today</div></div></div>
-        <div class="stat-card"><div class="stat-icon green">🛏️</div><div><div class="stat-num">56</div><div class="stat-label" data-en="Beds Available" data-hi="उपलब्ध बेड">Beds Available</div></div></div>
-        <div class="stat-card"><div class="stat-icon red">🛏️</div><div><div class="stat-num">144</div><div class="stat-label" data-en="Beds Occupied" data-hi="भरे हुए बेड">Beds Occupied</div></div></div>
-        <div class="stat-card"><div class="stat-icon amber">👨‍⚕️</div><div><div class="stat-num">18</div><div class="stat-label" data-en="Doctors on Duty" data-hi="ड्यूटी पर डॉक्टर">Doctors on Duty</div></div></div>
+        <div class="stat-card"><div class="stat-icon teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><div><div class="stat-num">1,284</div><div class="stat-label" data-en="Patients Today" data-hi="आज के मरीज़">Patients Today</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V4a2 2 0 012-2h16a2 2 0 012 2v5"/><path d="M2 11v9"/><path d="M22 11v9"/><path d="M2 16h20"/></svg></div><div><div class="stat-num">56</div><div class="stat-label" data-en="Beds Available" data-hi="उपलब्ध बेड">Beds Available</div></div></div>
+        <div class="stat-card"><div class="stat-icon red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V4a2 2 0 012-2h16a2 2 0 012 2v5"/><path d="M2 11v9"/><path d="M22 11v9"/><path d="M2 16h20"/></svg></div><div><div class="stat-num">144</div><div class="stat-label" data-en="Beds Occupied" data-hi="भरे हुए बेड">Beds Occupied</div></div></div>
+        <div class="stat-card"><div class="stat-icon amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div><div class="stat-num">18</div><div class="stat-label" data-en="Doctors on Duty" data-hi="ड्यूटी पर डॉक्टर">Doctors on Duty</div></div></div>
       </div>
       <div class="grid2">
         <div class="card">
@@ -1277,7 +1284,7 @@ textarea{min-height:90px;resize:vertical}
           <div id="deptLoad"></div>
         </div>
         <div class="card">
-          <h3 style="font-weight:700;margin-bottom:14px;color:var(--teal-dark)" data-en="⚠️ Alerts" data-hi="⚠️ अलर्ट">⚠️ Alerts</h3>
+          <h3 style="font-weight:700;margin-bottom:14px;color:var(--teal-dark)" data-en="Alerts" data-hi="अलर्ट">Alerts</h3>
           <div id="adminAlerts"></div>
         </div>
       </div>
@@ -1355,7 +1362,7 @@ textarea{min-height:90px;resize:vertical}
           <select id="reg_scheme"><option data-en="Yes — Free Treatment" data-hi="हाँ — मुफ्त इलाज">Yes — Free Treatment</option><option data-en="No" data-hi="नहीं">No</option></select>
         </div>
         <div id="regSuccess" class="success-box">
-          <strong>✅ <span data-en="Patient Registered!" data-hi="मरीज़ पंजीकृत!">Patient Registered!</span></strong>
+          <strong><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15633b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg><span data-en="Patient Registered!" data-hi="मरीज़ पंजीकृत!">Patient Registered!</span></strong>
           <div id="regDetails" style="margin-top:6px;font-size:.85rem"></div>
         </div>
         <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="registerPatient()" data-en="Register Patient & Generate Token" data-hi="मरीज़ पंजीकृत करें और टोकन बनाएं">Register Patient & Generate Token</button>
@@ -1402,7 +1409,7 @@ textarea{min-height:90px;resize:vertical}
           <div class="info-row" style="color:var(--green);font-weight:700"><span data-en="Ayushman Bharat Discount" data-hi="आयुष्मान भारत छूट">Ayushman Bharat Discount</span><span>-₹730</span></div>
           <div class="info-row" style="font-size:1.1rem;font-weight:800;color:var(--teal-dark)"><span data-en="Total Payable" data-hi="कुल देय">Total Payable</span><span>₹0</span></div>
           <div style="background:#d1fae5;border-radius:8px;padding:10px;margin:12px 0;font-size:.85rem;color:#065f46;font-weight:600">
-            ✅ <span data-en="Patient is Ayushman Bharat beneficiary — Treatment is FREE" data-hi="मरीज़ आयुष्मान भारत लाभार्थी है — इलाज मुफ्त">Patient is Ayushman Bharat beneficiary — Treatment is FREE</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15633b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg> <span data-en="Patient is Ayushman Bharat beneficiary — Treatment is FREE" data-hi="मरीज़ आयुष्मान भारत लाभार्थी है — इलाज मुफ्त">Patient is Ayushman Bharat beneficiary — Treatment is FREE</span>
           </div>
           <button class="btn btn-primary" onclick="notify('Bill generated and sent to patient!')" data-en="Generate & Print Bill" data-hi="बिल बनाएं और प्रिंट करें">Generate & Print Bill</button>
         </div>
@@ -1530,7 +1537,7 @@ window.onload = function(){
 // ─── LANGUAGE ───────────────────────────────────────────────
 function toggleLang(){
   LANG.cur = LANG.cur==='en'?'hi':'en';
-  document.getElementById('langBtn').textContent = LANG.cur==='en'?'🌐 हिंदी':'🌐 English';
+  document.getElementById('langBtn').textContent = LANG.cur==='en'?'हिंदी':'English';
   document.body.classList.toggle('hi', LANG.cur==='hi');
   translateAll();
 }
@@ -1583,9 +1590,9 @@ function notify(msg){
 
 // ─── RENDER HELPERS ─────────────────────────────────────────
 function statusBadge(s){
-  if(s==='available') return `<span class="badge badge-green">${t('Available','उपलब्ध')}</span>`;
-  if(s==='busy') return `<span class="badge badge-red">${t('Busy','व्यस्त')}</span>`;
-  return `<span class="badge badge-amber">${t('Away','अनुपस्थित')}</span>`;
+  if(s==='available') return `<span class="badge badge-green"><span class="badge-dot badge-dot-green"></span>${t('Available','उपलब्ध')}</span>`;
+  if(s==='busy') return `<span class="badge badge-red"><span class="badge-dot badge-dot-red"></span>${t('Busy','व्यस्त')}</span>`;
+  return `<span class="badge badge-amber"><span class="badge-dot" style="background:var(--amber)"></span>${t('Away','अनुपस्थित')}</span>`;
 }
 function loadBar(pct){
   const col = pct>80?'var(--red)':pct>60?'var(--amber)':'var(--green)';
@@ -1598,7 +1605,7 @@ function renderHomeDoctors(){
   el.innerHTML = doctors.slice(0,6).map(d=>`
     <div class="doc-card">
       <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">
-        <div class="doc-avatar">👨‍⚕️</div>
+        <div class="doc-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
         <div><div style="font-weight:700;font-size:.9rem">${d.name}</div>
         <div style="font-size:.78rem;color:var(--gray)">${d.dept}</div></div>
       </div>
@@ -1607,7 +1614,7 @@ function renderHomeDoctors(){
       </div>
       ${loadBar(d.load)}
       <div style="font-size:.78rem;color:var(--gray);margin-top:8px">
-        ⏰ ${d.timing}<br>🚪 ${t('Room','कक्ष')}: ${d.room}
+        ${d.timing}<br>${t('Room','कक्ष')}: ${d.room}
       </div>
       <button class="btn btn-primary btn-sm" style="margin-top:10px;width:100%;justify-content:center" onclick="showSection('patient');showSubTabById('pt-book')">${t('Book Appointment','अपॉइंटमेंट बुक करें')}</button>
     </div>`).join('');
@@ -1643,7 +1650,7 @@ function renderQueueList(){
   el.innerHTML = tokens.map(tk=>`
     <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)">
       <div style="width:48px;height:32px;border-radius:6px;background:${tk.s==='done'?'#f1f5f9':tk.s==='current'?'var(--teal)':'var(--teal-light)'};color:${tk.s==='current'?'#fff':'var(--teal-dark)'};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem">${tk.n}</div>
-      <div style="font-size:.82rem;color:var(--gray)">${tk.s==='done'?t('✓ Done','✓ हो गया'):tk.s==='current'?t('In Consultation','परामर्श में'):t('Waiting','प्रतीक्षा')}</div>
+      <div style="font-size:.82rem;color:var(--gray)">${tk.s==='done'?t('Done','हो गया'):tk.s==='current'?t('In Consultation','परामर्श में'):t('Waiting','प्रतीक्षा')}</div>
       ${tk.you?`<span class="badge badge-amber">${t('You','आप')}</span>`:''}
     </div>`).join('');
 }
@@ -1665,7 +1672,7 @@ function renderVault(){
     <div style="padding:8px 0;border-bottom:1px solid var(--border)">
       <div style="font-size:.88rem;font-weight:600">${pr.doctor}</div>
       <div style="font-size:.75rem;color:var(--gray)">${pr.date}</div>
-      <div style="font-size:.8rem;color:var(--teal-dark);margin-top:2px">💊 ${pr.meds}</div>
+      <div style="font-size:.8rem;color:var(--teal-dark);margin-top:2px">${pr.meds}</div>
     </div>`).join('');
 }
 
@@ -1676,7 +1683,7 @@ function renderPtDoctors(filter){
   el.innerHTML = list.map(d=>`
     <div class="doc-card">
       <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">
-        <div class="doc-avatar" style="font-size:1.8rem">👨‍⚕️</div>
+        <div class="doc-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
         <div><div style="font-weight:700;font-size:.92rem">${d.name}</div>
         <div style="font-size:.78rem;color:var(--gray)">${d.dept}</div>
         <div style="font-size:.75rem;color:var(--gray)">${d.qual}</div></div>
@@ -1684,7 +1691,7 @@ function renderPtDoctors(filter){
       <div class="doc-status ${d.status}" style="margin-bottom:8px">${statusBadge(d.status)}</div>
       ${loadBar(d.load)}
       <div style="font-size:.78rem;color:var(--gray);margin-top:8px">
-        ⏰ ${d.timing}<br>🚪 ${t('Room','कक्ष')}: ${d.room}<br>👥 ${t('Today','आज')}: ${d.patients} ${t('patients','मरीज़')}
+        ${d.timing}<br>${t('Room','कक्ष')}: ${d.room}<br>${t('Today','आज')}: ${d.patients} ${t('patients','मरीज़')}
       </div>
       <button class="btn btn-primary btn-sm" style="margin-top:10px;width:100%;justify-content:center" onclick="preSelectDoc('${d.name}','${d.dept}')">${t('Book This Doctor','इस डॉक्टर को बुक करें')}</button>
     </div>`).join('');
@@ -1778,7 +1785,7 @@ function renderBedGrid(){
   if(!gen||!icu) return;
   const genBeds = Array.from({length:32},(_,i)=>({n:i+1,type:i<20?'occ':i<28?'free':'res'}));
   const icuBeds = Array.from({length:15},(_,i)=>({n:i+1,type:i<13?'occ':i<14?'res':'free'}));
-  const cell = b=>`<div class="bed-cell ${b.type}" onclick="clickBed(${b.n},'${b.type}')"><span style="font-size:.9rem">🛏️</span>${b.n}</div>`;
+  const cell = b=>`<div class="bed-cell ${b.type}" onclick="clickBed(${b.n},'${b.type}')">${b.n}</div>`;
   gen.innerHTML = genBeds.map(cell).join('');
   icu.innerHTML = icuBeds.map(cell).join('');
 }
@@ -1820,7 +1827,7 @@ function renderAlerts(){
   const el = document.getElementById('adminAlerts');
   if(!el) return;
   const colors = {red:'#fee2e2',amber:'#fef3c7',green:'#d1fae5'};
-  const icons = {red:'🔴',amber:'🟡',green:'🟢'};
+  const icons = {red:'<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:4px"></span>',amber:'<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:4px"></span>',green:'<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:4px"></span>'};
   el.innerHTML = alerts.map(a=>`
     <div style="background:${colors[a.type]};border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:.83rem;display:flex;align-items:center;gap:8px">
       ${icons[a.type]} ${a.msg}
@@ -1847,7 +1854,7 @@ function showDocInfo(name){
   const el = document.getElementById('docInfoBox');
   if(d&&el){
     el.style.display='block';
-    el.innerHTML = `👨‍⚕️ <strong>${d.name}</strong> — ${d.dept}<br>⏰ ${t('Timing','समय')}: ${d.timing} | 🚪 ${t('Room','कक्ष')}: ${d.room}<br>📊 ${t('Current Load','वर्तमान लोड')}: ${d.load}% | 👥 ${d.patients} ${t('patients today','आज के मरीज़')}`;
+    el.innerHTML = `<strong>${d.name}</strong> — ${d.dept}<br>${t('Timing','समय')}: ${d.timing} | ${t('Room','कक्ष')}: ${d.room}<br>${t('Current Load','वर्तमान लोड')}: ${d.load}% | ${d.patients} ${t('patients today','आज के मरीज़')}`;
   }
 }
 
